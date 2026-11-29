@@ -1,14 +1,19 @@
+# Managed centrally by ShahradGH/sovereign-repo-conductor (Weekly Fleet Sync). Do not edit or enable per-repo Dependabot.
+
 name: Pester Architecture Verification
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+permissions:
+  contents: read
+
 jobs:
   pester:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Run Pester Suite
         shell: pwsh
         run: Invoke-Pester -Path ./tests -Output Detailed
