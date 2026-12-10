@@ -136,7 +136,8 @@ $criticalSignatures.Add(@{ Name = "Entra ID / JWT Token"; Pattern = 'ey[A-Za-z0-
 $criticalSignatures.Add(@{ Name = "Azure Client Secret"; Pattern = '(?:client_secret|clientSecret|azure_secret)\s*[:=]\s*["''][a-zA-Z0-9~_.-]{30,}["'']'; IsCredential = $true })
 $criticalSignatures.Add(@{ Name = "GitHub Classic PAT"; Pattern = 'gh[pousr]_[A-Za-z0-9_]{36,255}'; IsCredential = $true })
 $criticalSignatures.Add(@{ Name = "GitHub Fine-Grained PAT"; Pattern = 'github_pat_[A-Za-z0-9_]{82}'; IsCredential = $true })
-$criticalSignatures.Add(@{ Name = "Cryptographic Private Key"; Pattern = '-----BEGIN (?:RSA|EC|DSA|OPENSSH|PRIVATE) KEY-----'; IsCredential = $true })
+$criticalSignatures.Add(@{ Name = "Cryptographic Private Key"; Pattern = '-{5}BEGIN (?:[A-Z0-9-]+\s+)*(?:PRIVATE KEY|PGP PRIVATE KEY BLOCK|(?:RSA|EC|DSA|OPENSSH) KEY)-{5}'; IsCredential = $true })
+$criticalSignatures.Add(@{ Name = "Age / Post-Quantum Secret Key"; Pattern = '\bAGE-SECRET-KEY-(?:PQ-)?1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{50,}\b'; IsCredential = $true })
 $criticalSignatures.Add(@{ Name = "AWS Access Key"; Pattern = '\b(?:AKIA|ASIA)[0-9A-Z]{16}\b'; IsCredential = $true })
 
 # Employer Clean-Room Keywords (enforced strictly on all repos except private workpersonality)

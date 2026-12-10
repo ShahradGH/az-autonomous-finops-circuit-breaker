@@ -34,7 +34,7 @@ Describe "Public Authority Repository - 16-Test Governance & Security Gate" {
         It "4. Must not contain raw private keys or certificates" {
             $matches = Get-ChildItem -Path $repoRoot -Recurse -File |
                 Where-Object { $_.FullName -notmatch '[\\/]\.git|[\\/]\.githooks' -and $_.Name -notmatch '\.(png|jpg|ico|svg)$|PublicAuthorityGate\.Tests\.ps1' } |
-                Select-String -Pattern '-----BEGIN (?:RSA|EC|DSA|OPENSSH|PRIVATE) KEY-----'
+                Select-String -Pattern '-{5}BEGIN (?:[A-Z0-9-]+\s+)*(?:PRIVATE KEY|PGP PRIVATE KEY BLOCK|(?:RSA|EC|DSA|OPENSSH) KEY)-{5}|\bAGE-SECRET-KEY-(?:PQ-)?1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{50,}\b'
             $matches | Should -BeNullOrEmpty
         }
     }

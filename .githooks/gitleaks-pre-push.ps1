@@ -155,7 +155,8 @@ $outgoingSignatures = @(
     @{ Name = "Resend API Key"; Pattern = '\bre_[A-Za-z0-9_]{20,}\b' },
     @{ Name = "GitHub Classic PAT"; Pattern = 'gh[pousr]_[A-Za-z0-9_]{36,255}' },
     @{ Name = "GitHub Fine-Grained PAT"; Pattern = 'github_pat_[A-Za-z0-9_]{82}' },
-    @{ Name = "Cryptographic Private Key"; Pattern = '-----BEGIN (?:RSA|EC|DSA|OPENSSH|PRIVATE) KEY-----' },
+    @{ Name = "Cryptographic Private Key"; Pattern = '-{5}BEGIN (?:[A-Z0-9-]+\s+)*(?:PRIVATE KEY|PGP PRIVATE KEY BLOCK|(?:RSA|EC|DSA|OPENSSH) KEY)-{5}' },
+    @{ Name = "Age / Post-Quantum Secret Key"; Pattern = '\bAGE-SECRET-KEY-(?:PQ-)?1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{50,}\b' },
     @{ Name = "AWS Access Key"; Pattern = '\b(?:AKIA|ASIA)[0-9A-Z]{16}\b' }
 )
 
